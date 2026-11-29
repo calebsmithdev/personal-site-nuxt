@@ -1,8 +1,9 @@
-import { execFile, execFileSync } from 'node:child_process'
+import { execFile, execFileSync, type ChildProcess } from 'node:child_process'
 import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
-import { parseArgs, promisify } from 'node:util'
+import { relative, resolve, sep } from 'node:path'
+import { parseArgs } from 'node:util'
 import { createLabServer } from './serve-article-lcp.ts'
 
 const lighthouseVersion = '13.5.0'
@@ -135,7 +136,48 @@ interface LighthouseReport {
   categories: Record<string, { score: number | null }>
 }
 
-function readMetrics(report: LighthouseReport): Metrics {
+export function rotate<T>(targets: T[], run: number) {
+  const offset = (run - 1) % targets.length
+  return [...targets.slice(offset), ...targets.slice(0, offset)]
+}
+
+export function describeAuditExit(code: unknown) {
+  if (code === 75) return 'a shared lock wait timed out after 1800s'
+  if (code === 124 || code === 137) return 'the audit exceeded 300s'
+  return typeof code === 'number' ? `exit ${String(code)}` : `signal ${String(code)}`
+}
+
+// Collect every descendant so a cancelled run also stops the flock, timeout,
+// Lighthouse, and Chrome processes rather than leaving them holding the locks.
+function descendants(pid: number): number[] {
+  let children: number[]
+  try {
+    children = readFileSync(`/proc/${String(pid)}/task/${String(pid)}/children`, 'utf8')
+      .trim().split(/\s+/).filter(Boolean).map(Number)
+  }
+  catch {
+    return []
+  }
+  return [...children, ...children.flatMap(descendants)]
+}
+
+function runAudit(args: string[], env: NodeJS.ProcessEnv, track: (child: ChildProcess | undefined) => void) {
+  return new Promise<{ stdout: string, stderr: string }>((resolveAudit, reject) => {
+    const child = execFile(args[0]!, args.slice(1), { env, maxBuffer: 64 * 1024 * 1024 }, (error, stdout, stderr) => {
+      track(undefined)
+      if (error) {
+        const failure = error as Error & { stdout?: unknown, stderr?: unknown }
+        failure.stdout = stdout
+        failure.stderr = stderr
+        reject(failure)
+      }
+      else resolveAudit({ stdout, stderr })
+    })
+    track(child)
+  })
+}
+
+export function readMetrics(report: LighthouseReport): Metrics {
   if (report.lighthouseVersion !== lighthouseVersion) throw new Error(`Expected Lighthouse ${lighthouseVersion}`)
   if (report.runtimeError) throw new Error(JSON.stringify(report.runtimeError))
   const entries = [
@@ -162,27 +204,51 @@ async function measure({ directory, runs, routes }: Extract<ReturnType<typeof pa
     .match(/\b\d+\.\d+\.\d+\.\d+\b/)?.[0]
   if (!chromeVersion) throw new Error('Could not identify the Chrome version')
 
-  const site = await createLabServer({ root: resolve('.output/public') })
+  const publicRoot = resolve('.output/public')
+  const site = await createLabServer({ root: publicRoot })
   await mkdir(directory, { recursive: true })
   if ((await readdir(directory)).length) throw new Error('Use an empty output directory')
   // Claim the directory before creating any reports so concurrent runs cannot overwrite them.
   const raw = resolve(directory, 'reports')
   await mkdir(raw)
+  let active: ChildProcess | undefined
+  const stop = (signal: NodeJS.Signals) => {
+    if (active?.pid) {
+      for (const pid of [...descendants(active.pid), active.pid].reverse()) {
+        try {
+          process.kill(pid, 'SIGTERM')
+        }
+        catch {
+          // The process already exited.
+        }
+      }
+    }
+    site.close()
+    process.exit(signal === 'SIGINT' ? 130 : 143)
+  }
+  process.once('SIGINT', stop)
+  process.once('SIGTERM', stop)
   site.listen(0, '127.0.0.1')
   try {
     await once(site, 'listening')
     const address = site.address()
     if (!address || typeof address === 'string') throw new Error('Missing lab server TCP address')
     const origin = `http://127.0.0.1:${String(address.port)}`
+    // The server compresses each file on its first request. Warm every file so the
+    // first audit doesn't pay compression time that later audits skip.
+    for (const file of await readdir(publicRoot, { recursive: true, withFileTypes: true })) {
+      if (!file.isFile()) continue
+      const path = relative(publicRoot, resolve(file.parentPath, file.name)).split(sep).map(encodeURIComponent).join('/')
+      await fetch(`${origin}/${path}`, { method: 'HEAD', headers: { 'Accept-Encoding': 'br' } })
+    }
     const targets = routes.flatMap(route => presets.map(preset => ({ route, preset })))
     const samples: Measurement[] = []
     for (let run = 1; run <= runs; run++) {
-      const offset = (run - 1) % targets.length
-      for (const target of [...targets.slice(offset), ...targets.slice(0, offset)]) {
+      for (const target of rotate(targets, run)) {
         const report = `reports/run-${String(samples.length + 1)}.json`
         console.log(`Run ${String(run)}/${String(runs)} · ${target.preset} · ${target.route}`)
         // Keep one wait per lock and acquire them in the same order as the article LCP lab.
-        const audit = await promisify(execFile)('flock', [
+        const audit = await runAudit(['flock',
           '--close', '-E', '75', '-w', '1800', '/tmp/personal-site-nuxt-issue-validation.lock',
           'flock', '--close', '-E', '75', '-w', '1800', '/tmp/personal-site-nuxt-issue-install.lock',
           // Capture load inside both locks. Pass the audit command as positional arguments.
@@ -192,8 +258,10 @@ async function measure({ directory, runs, routes }: Extract<ReturnType<typeof pa
           '--only-categories=performance,accessibility,best-practices,seo',
           '--chrome-flags=--headless=new --no-sandbox',
           '--output=json', `--output-path=${resolve(directory, report)}`, '--quiet'
-        ], { env: { ...process.env, CHROME_PATH: chrome } }).catch((error: unknown) => {
-          throw new Error(`Audit failed for ${target.preset} ${target.route}. Exit 75 means a lock timed out. ${String(error)}`)
+        ], { ...process.env, CHROME_PATH: chrome }, (child) => { active = child }).catch((error: unknown) => {
+          const { code, stderr } = error as { code?: unknown, stderr?: string }
+          throw new Error(`Audit failed for ${target.preset} ${target.route}: ${describeAuditExit(code)}`
+            + (stderr?.trim() ? `\n${stderr.trim()}` : ''))
         })
         const [loadBeforeAudit, loadAfterAudit] = audit.stdout.trim().split('\n').map(line =>
           line.split(/\s+/).slice(0, 3).map(Number)
@@ -216,6 +284,8 @@ async function measure({ directory, runs, routes }: Extract<ReturnType<typeof pa
     console.log(renderSummary(result))
   }
   finally {
+    process.off('SIGINT', stop)
+    process.off('SIGTERM', stop)
     site.close()
   }
 }

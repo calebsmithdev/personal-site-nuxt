@@ -28,6 +28,9 @@ Brotli server. It audits `/`, `/blog/`, and
 mobile settings and the desktop preset. It runs all four categories three
 times per route and preset, rotates the order each round, and starts fresh
 Chrome for every audit. Both shared host locks are held during each audit.
+Before the first audit, it requests every generated file once so the server's
+Brotli cache is warm. Stopping the lab with Ctrl-C or `SIGTERM` also stops the
+running audit and releases the locks.
 Keep optional analytics configuration consistent between builds.
 
 For a smoke run or route override:
@@ -47,7 +50,8 @@ npm run perf:lab -- compare ../lighthouse-last-week ../lighthouse-this-week
 ```
 
 Compare results only with the same Lighthouse and Chrome versions and the same
-server. Use the same routes, presets, run count, and a similarly quiet host.
+server. Use the same routes, presets, run count, and a similarly quiet host. Smoke
+runs with fewer than three samples check the workflow and aren't comparable.
 The locks cover cooperating work on the machine. Use the load range to spot
 contention from other activity. Local timings describe the generated site
 under Lighthouse's test conditions. Production hosting and real visitors

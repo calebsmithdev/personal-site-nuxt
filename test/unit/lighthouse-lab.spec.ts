@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aggregate, parseLabArgs, renderComparison, renderSummary } from '../../scripts/performance/lighthouse-lab.ts'
+import { aggregate, describeAuditExit, parseLabArgs, readMetrics, renderComparison, renderSummary, rotate } from '../../scripts/performance/lighthouse-lab.ts'
 
 const metrics = {
   performance: 0.99,
@@ -79,5 +79,37 @@ describe('Lighthouse lab reports', () => {
 
   it.each(['lighthouseVersion', 'chromeVersion', 'server'] as const)('rejects a change in %s', (key) => {
     expect(() => renderComparison(result, { ...result, [key]: 'different' })).toThrow(key)
+  })
+})
+
+describe('Lighthouse lab audits', () => {
+  const report = {
+    lighthouseVersion: '13.5.0',
+    categories: Object.fromEntries(['performance', 'accessibility', 'best-practices', 'seo'].map(key => [key, { score: metrics[key as keyof typeof metrics] }])),
+    audits: Object.fromEntries(Object.entries(metrics).slice(4).map(([key, numericValue]) => [key, { numericValue }]))
+  }
+
+  it('reads every category score and audit value', () => {
+    expect(readMetrics(report)).toEqual(metrics)
+  })
+
+  it.each([
+    ['a different Lighthouse version', { ...report, lighthouseVersion: '12.6.1' }, 'Expected Lighthouse 13.5.0'],
+    ['a runtime error', { ...report, runtimeError: { code: 'NO_FCP' } }, 'NO_FCP'],
+    ['a null category score', { ...report, categories: { ...report.categories, seo: { score: null } } }, 'seo'],
+    ['a missing audit value', { ...report, audits: { ...report.audits, 'total-blocking-time': {} } }, 'total-blocking-time']
+  ])('rejects %s', (_, invalid, message) => {
+    expect(() => readMetrics(invalid)).toThrow(message)
+  })
+
+  it('rotates the audit order by one target each run', () => {
+    expect([1, 2, 3, 4].map(run => rotate(['a', 'b', 'c'], run).join(''))).toEqual(['abc', 'bca', 'cab', 'abc'])
+  })
+
+  it('names lock and audit timeouts', () => {
+    expect(describeAuditExit(75)).toContain('lock')
+    expect(describeAuditExit(124)).toContain('300s')
+    expect(describeAuditExit(1)).toBe('exit 1')
+    expect(describeAuditExit('SIGKILL')).toBe('signal SIGKILL')
   })
 })
