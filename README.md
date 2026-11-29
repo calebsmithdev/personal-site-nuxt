@@ -168,6 +168,7 @@ Code blocks are highlighted with the `material-theme-palenight` theme. The suppo
 For repeatable article-heading performance experiments, see the
 [LCP lab and findings](docs/performance/article-lcp.md). Its font controls run in
 a local benchmark server and do not change the site's typography.
+For weekly performance and SEO measurements, use the [Lighthouse lab](docs/performance/lab.md).
 
 ## SEO and analytics
 
