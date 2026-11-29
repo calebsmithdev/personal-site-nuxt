@@ -10,7 +10,9 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
-    open-pull-requests-limit: 5
+    # The weekly maintenance run opens one combined npm update PR, so npm version
+    # updates are off. Security updates still open PRs (they ignore this limit).
+    open-pull-requests-limit: 0
     groups:
       nuxt:
         patterns: ["nuxt", "@nuxt/*", "@nuxtjs/*"]
