@@ -20,7 +20,14 @@
     </section>
     <section class="recent">
       <h2>Latest changes</h2>
-      <NuxtLink v-for="day in days" :key="day.date" class="change" :to="'/chloe/changelog#day-' + day.date">
+      <!-- Load the prerendered document so the dated anchor exists before scrolling. -->
+      <NuxtLink
+        v-for="day in days"
+        :key="day.date"
+        external
+        class="change"
+        :to="'/chloe/changelog#day-' + day.date"
+      >
         <time :datetime="day.date">{{ dayjs(day.date).format('MMM D') }}</time>
         {{ day.summary }} <span aria-hidden="true">→</span>
       </NuxtLink>

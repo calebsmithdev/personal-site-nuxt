@@ -164,12 +164,18 @@ html[data-chloe='dark'] {
   & .intro {
     grid-template-columns: auto 1fr;
     max-width: 54rem;
+    padding-top: clamp(3rem, 7vw, 6rem);
     margin: auto;
   }
 
-  & .intro,
   & .journal {
     padding: clamp(3rem, 7vw, 6rem) 0;
+  }
+
+  /* The site router positions fragment targets 32px from the top.
+     Keep the rest of the sticky header clearance inside each target. */
+  & #demo {
+    padding-top: clamp(5rem, 7vw, 6rem);
   }
 
   & .intro p,
@@ -299,6 +305,10 @@ html[data-chloe='dark'] {
     font-size: 0.78rem;
   }
 
+  & .ask:focus-visible {
+    outline-color: #ffa686;
+  }
+
   & .notes,
   & .recent {
     max-width: 42rem;
@@ -412,7 +422,7 @@ html[data-chloe='dark'] {
     }
 
     & .entry {
-      padding: 2.5rem 0;
+      padding: 4.5rem 0 2.5rem;
     }
 
     & .entry h2 {
