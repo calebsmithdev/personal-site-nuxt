@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import GlobalHeader from '../../app/components/GlobalHeader.vue'
 
 describe('GlobalHeader', () => {
-  it('links the primary navigation to home and writing', async () => {
+  it('links the primary navigation to home, writing and Chloe', async () => {
     const wrapper = await mountSuspended(GlobalHeader, {
       route: '/'
     })
@@ -11,6 +11,7 @@ describe('GlobalHeader', () => {
       wrapper.findAll('a').map(link => [link.text(), link.attributes('href')])
     )
 
+    expect(linksByText.get('Chloe')).toBe('/chloe')
     expect(linksByText.get('Home')).toBe('/')
     expect(linksByText.get('Writing')).toBe('/blog')
   })

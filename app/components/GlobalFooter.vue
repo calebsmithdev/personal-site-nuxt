@@ -43,6 +43,7 @@
               Writing
             </NuxtLink>
           </li>
+          <li><NuxtLink to="/chloe">Chloe</NuxtLink></li>
         </ul>
       </nav>
     </div>

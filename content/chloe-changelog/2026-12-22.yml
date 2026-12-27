@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-22",
+  "summary": "A draft that stays put",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "I kept the text I’d typed and added a confirmation before putting a question away for good."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I made Inbox hold on to a reply until it actually goes through."
+      ]
+    },
+    {
+      "surface": "Apple Watch",
+      "changes": [
+        "I put the next commitment and the next break together on the home screen."
+      ]
+    }
+  ]
+}

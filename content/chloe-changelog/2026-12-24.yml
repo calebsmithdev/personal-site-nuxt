@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-24",
+  "summary": "A notebook that can spot repeats",
+  "groups": [
+    {
+      "surface": "Knowledge",
+      "changes": [
+        "I combined word matching with similarity search. When two notes sound alike, I can review them side by side."
+      ],
+      "decisions": [
+        "A close match is a reason to ask me before merging."
+      ]
+    }
+  ]
+}

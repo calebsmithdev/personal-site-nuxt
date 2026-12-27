@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "summary": "A place to talk",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "I put the conversation and the box I type in together. Reading my own message back made it obvious how much the type size mattered."
+      ]
+    },
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "I gave the local harness a way to sign in and added a place to manage connections."
+      ]
+    }
+  ]
+}

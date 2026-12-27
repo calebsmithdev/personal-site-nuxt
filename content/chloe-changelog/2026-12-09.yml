@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "summary": "The trip back from a notification",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I made a tap on a notification open the conversation that prompted it."
+      ],
+      "decisions": [
+        "I wanted to land on the reply I’d been waiting for without having to search again."
+      ]
+    }
+  ]
+}

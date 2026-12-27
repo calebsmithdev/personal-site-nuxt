@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "summary": "A second look at memory",
+  "groups": [
+    {
+      "surface": "Knowledge",
+      "changes": [
+        "I built a way to browse private pages and compare what Chloe had written with the notes behind it."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I put proposed changes and open questions in the Inbox so I can review them away from my desk."
+      ]
+    }
+  ]
+}

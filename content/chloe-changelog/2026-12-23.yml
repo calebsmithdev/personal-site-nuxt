@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23",
+  "summary": "Listening for a reply",
+  "groups": [
+    {
+      "surface": "Inbox & Proactivity",
+      "changes": [
+        "I added a way to watch a particular conversation for a reply and flag plans that overlap across sources."
+      ]
+    },
+    {
+      "surface": "Apple Watch",
+      "changes": [
+        "I brought live voice to my wrist and animated the glance while Chloe listens."
+      ]
+    }
+  ]
+}

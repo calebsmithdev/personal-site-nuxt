@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "summary": "From a message to a follow-up",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I added a way to start a follow-up straight from the share sheet."
+      ]
+    },
+    {
+      "surface": "Voice",
+      "changes": [
+        "I shortened the pause before Chloe answers. A small wait feels much longer when I’m talking."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "summary": "A face for Chloe",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "I retired the little letter mark and drew Chloe into the conversation."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I brought the same portrait to chat and gave it some movement during voice calls."
+      ]
+    }
+  ]
+}

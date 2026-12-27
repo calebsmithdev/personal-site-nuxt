@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-27",
+  "summary": "A quieter glance",
+  "groups": [
+    {
+      "surface": "Apple Watch",
+      "changes": [
+        "I reworked the Smart Stack glance around what’s next and gave Ask and Live Voice their own space."
+      ]
+    },
+    {
+      "surface": "Web",
+      "changes": [
+        "I added undo to more Inbox actions and made it easier to rename or archive a conversation."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I cleaned up the review screens for drafts and calendar changes."
+      ]
+    }
+  ]
+}

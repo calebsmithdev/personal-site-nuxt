@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-08",
+  "summary": "Mail and calendars",
+  "groups": [
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "I connected mail and calendar tools. Now I could ask about an invitation and the time it would take up in the same breath."
+      ]
+    }
+  ]
+}

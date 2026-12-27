@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "summary": "One place for decisions",
+  "groups": [
+    {
+      "surface": "Inbox & Proactivity",
+      "changes": [
+        "I brought questions and suggested actions together in the Inbox."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I made Inbox the first tab and taught it when a decision was already open on the web."
+      ],
+      "decisions": [
+        "I only want to answer a question once, even with two screens open."
+      ]
+    }
+  ]
+}

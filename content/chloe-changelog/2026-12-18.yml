@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "summary": "Talking through what’s on screen",
+  "groups": [
+    {
+      "surface": "Voice",
+      "changes": [
+        "I added desktop calls and a way to switch the screen I’m sharing mid-conversation."
+      ],
+      "decisions": [
+        "I kept sharing opt-in. Sometimes I just want to talk."
+      ]
+    }
+  ]
+}

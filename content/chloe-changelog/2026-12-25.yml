@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "summary": "Where did that message come from?",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "I labeled replies that came from a routine and added a pause control right beside them."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "I brought the same shortcut to chat on the phone."
+      ]
+    }
+  ]
+}
