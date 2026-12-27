@@ -25,6 +25,7 @@
         v-for="day in days"
         :key="day.date"
         external
+        no-prefetch
         class="change"
         :to="'/chloe/changelog#day-' + day.date"
       >

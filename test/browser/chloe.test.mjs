@@ -3,6 +3,10 @@
 import assert from 'node:assert/strict'
 
 export default async function checkChloeNavigation({ page, url }) {
+  const errors = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
   const overview = url('/chloe')
   async function checkLanding(selector) {
     await page.locator(selector).first().waitFor()
@@ -28,8 +32,12 @@ export default async function checkChloeNavigation({ page, url }) {
     await page.goto(overview, { waitUntil: 'networkidle' })
     const link = links.nth(index)
     const target = new URL(await link.getAttribute('href'), overview)
+    // Give viewport-triggered payload prefetch time to run before navigation.
+    await link.scrollIntoViewIfNeeded()
+    await page.waitForLoadState('networkidle')
     await link.click()
     await page.waitForURL(target.href)
     await checkLanding(`${target.hash} time`)
   }
+  assert.deepEqual(errors, [])
 }
