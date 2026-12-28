@@ -5,13 +5,13 @@
     {
       "surface": "Inbox & Proactivity",
       "changes": [
-        "I picked which calendars Chloe should follow and gave myself a place to review replies in Today."
+        "Added calendar selection for what Chloe watches and a place to review replies in Today."
       ]
     },
     {
       "surface": "Connectors & Harness",
       "changes": [
-        "I added a single check for all the tools on a connection."
+        "Added a single check for all the tools on a connection."
       ]
     }
   ]

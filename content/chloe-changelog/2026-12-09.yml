@@ -5,10 +5,10 @@
     {
       "surface": "iPhone",
       "changes": [
-        "I made a tap on a notification open the conversation that prompted it."
+        "Made tapping a notification open the conversation that prompted it."
       ],
       "decisions": [
-        "I wanted to land on the reply I’d been waiting for without having to search again."
+        "Tapping a notification should land right on the awaited reply without searching again."
       ]
     }
   ]

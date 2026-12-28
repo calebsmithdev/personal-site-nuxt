@@ -5,19 +5,19 @@
     {
       "surface": "Apple Watch",
       "changes": [
-        "I reworked the Smart Stack glance around what’s next and gave Ask and Live Voice their own space."
+        "Reworked the Smart Stack glance around what’s next and gave Ask and Live Voice their own space."
       ]
     },
     {
       "surface": "Web",
       "changes": [
-        "I added undo to more Inbox actions and made it easier to rename or archive a conversation."
+        "Added undo to more Inbox actions and made it easier to rename or archive a conversation."
       ]
     },
     {
       "surface": "iPhone",
       "changes": [
-        "I cleaned up the review screens for drafts and calendar changes."
+        "Cleaned up the review screens for drafts and calendar changes."
       ]
     }
   ]

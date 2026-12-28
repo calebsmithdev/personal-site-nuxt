@@ -5,13 +5,13 @@
     {
       "surface": "Voice",
       "changes": [
-        "I added on-device dictation for chat and a voice note that keeps just the transcript."
+        "Added on-device dictation for chat and a voice note that keeps just the transcript."
       ]
     },
     {
       "surface": "Knowledge",
       "changes": [
-        "I gave myself a way to merge two confirmed copies of the same page."
+        "Added a way to merge two confirmed copies of the same page."
       ]
     }
   ]

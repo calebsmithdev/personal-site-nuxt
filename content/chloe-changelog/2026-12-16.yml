@@ -5,13 +5,13 @@
     {
       "surface": "Voice",
       "changes": [
-        "I pieced the captions back together when a session ended unexpectedly."
+        "Pieced captions back together when a voice session ends unexpectedly."
       ]
     },
     {
       "surface": "Web",
       "changes": [
-        "I changed the Inbox badge so counting what’s waiting doesn’t get slower as the history grows."
+        "Changed the Inbox badge so counting waiting items stays fast as history grows."
       ]
     }
   ]

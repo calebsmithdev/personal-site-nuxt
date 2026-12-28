@@ -5,13 +5,13 @@
     {
       "surface": "Web",
       "changes": [
-        "I added attachment previews so I can check which file I’m about to send."
+        "Added attachment previews to verify the right file before sending."
       ]
     },
     {
       "surface": "iPhone",
       "changes": [
-        "I gave the composer a second row to make room for attachments."
+        "Gave the composer a second row to make room for attachments."
       ]
     }
   ]

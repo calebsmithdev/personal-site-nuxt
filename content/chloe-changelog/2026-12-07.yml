@@ -5,13 +5,13 @@
     {
       "surface": "Connectors & Harness",
       "changes": [
-        "I wired up the first connector tools and let Chloe draft a Skill from feedback in chat."
+        "Wired up the first connector tools and let Chloe draft a Skill from feedback in chat."
       ]
     },
     {
       "surface": "Web",
       "changes": [
-        "I split navigation across two sidebars so I could keep the conversation in view."
+        "Split navigation across two sidebars to keep the conversation in view."
       ]
     }
   ]

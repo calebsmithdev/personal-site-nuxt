@@ -5,13 +5,13 @@
     {
       "surface": "Inbox & Proactivity",
       "changes": [
-        "I added a way to watch a particular conversation for a reply and flag plans that overlap across sources."
+        "Added a way to watch a conversation for a reply and flag plans that overlap across sources."
       ]
     },
     {
       "surface": "Apple Watch",
       "changes": [
-        "I brought live voice to my wrist and animated the glance while Chloe listens."
+        "Brought live voice to the wrist and animated the glance while Chloe listens."
       ]
     }
   ]

@@ -5,13 +5,13 @@
     {
       "surface": "iPhone",
       "changes": [
-        "I added a way to start a follow-up straight from the share sheet."
+        "Added a way to start a follow-up straight from the share sheet."
       ]
     },
     {
       "surface": "Voice",
       "changes": [
-        "I shortened the pause before Chloe answers. A small wait feels much longer when I’m talking."
+        "Shortened the pause before Chloe answers, since a small wait feels much longer mid-conversation."
       ]
     }
   ]

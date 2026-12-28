@@ -5,13 +5,13 @@
     {
       "surface": "Web",
       "changes": [
-        "I put the conversation and the box I type in together. Reading my own message back made it obvious how much the type size mattered."
+        "Put the conversation and composer together, and tuned the type size so messages read back cleanly."
       ]
     },
     {
       "surface": "Connectors & Harness",
       "changes": [
-        "I gave the local harness a way to sign in and added a place to manage connections."
+        "Gave the local harness a way to sign in and added a place to manage connections."
       ]
     }
   ]

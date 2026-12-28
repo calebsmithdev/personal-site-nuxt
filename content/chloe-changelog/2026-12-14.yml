@@ -5,7 +5,7 @@
     {
       "surface": "iPhone",
       "changes": [
-        "I made it possible to paste an image right into chat. I also tucked searchable settings behind the portrait."
+        "Added direct image pasting in chat and tucked searchable settings behind the portrait."
       ]
     }
   ]

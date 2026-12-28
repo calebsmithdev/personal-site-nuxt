@@ -5,13 +5,13 @@
     {
       "surface": "Apple Watch",
       "changes": [
-        "I let the widget show a small summary and hid Inbox details while the watch is locked."
+        "Let the widget show a brief summary while hiding Inbox details when the watch is locked."
       ]
     },
     {
       "surface": "iPhone",
       "changes": [
-        "I gave widget updates a budget so a burst of changes doesn’t use up every refresh."
+        "Gave widget updates a budget so a burst of changes doesn’t burn through every refresh."
       ]
     }
   ]

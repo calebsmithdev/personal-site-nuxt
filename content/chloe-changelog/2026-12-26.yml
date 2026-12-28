@@ -5,13 +5,13 @@
     {
       "surface": "Connectors & Harness",
       "changes": [
-        "I let each Project carry its own instructions, Skills and connectors."
+        "Let each Project carry its own instructions, Skills and connectors."
       ]
     },
     {
       "surface": "Web",
       "changes": [
-        "I folded the steps of a run into one line I can open when I’m curious."
+        "Folded the steps of a run into one expandable line."
       ]
     }
   ]
