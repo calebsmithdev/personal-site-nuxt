@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-21",
+  "summary": "Testing Siri out loud",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Moved Siri checks onto a physical phone to test asking for Chloe outside the app."
+      ]
+    }
+  ]
+}

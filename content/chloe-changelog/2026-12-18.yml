@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-18",
+  "summary": "Talking through what’s on screen",
+  "groups": [
+    {
+      "surface": "Voice",
+      "changes": [
+        "Added desktop calls and a way to switch the shared screen mid-conversation."
+      ],
+      "decisions": [
+        "Kept screen sharing opt-in so voice calls stay simple when there’s nothing to show."
+      ]
+    }
+  ]
+}

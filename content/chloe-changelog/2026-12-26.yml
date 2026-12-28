@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-26",
+  "summary": "A workspace for each project",
+  "groups": [
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "Let each Project carry its own instructions, Skills and connectors."
+      ]
+    },
+    {
+      "surface": "Web",
+      "changes": [
+        "Folded the steps of a run into one expandable line."
+      ]
+    }
+  ]
+}

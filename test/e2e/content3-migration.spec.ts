@@ -61,7 +61,7 @@ describe('Content 3 route migration', () => {
     }))
 
     expect(response.status).toBe(200)
-    expect(entries).toHaveLength(articleFixtures.length + 2)
+    expect(entries).toHaveLength(articleFixtures.length + 4)
     expect(entries).toContainEqual({ loc: `${siteOrigin}/`, lastmod: undefined })
     expect(entries).toContainEqual({ loc: `${siteOrigin}/blog`, lastmod: undefined })
 

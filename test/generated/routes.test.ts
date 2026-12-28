@@ -37,6 +37,8 @@ const articles = await Promise.all(
 const routes: Array<{ path: string, title: string, lastmod?: string }> = [
   { path: '/', title: 'Caleb Smith | Full-Stack Developer in Kansas' },
   { path: '/blog', title: 'Writing | Caleb Smith' },
+  { path: '/chloe', title: 'Chloe | Caleb Smith' },
+  { path: '/chloe/changelog', title: 'Chloe changelog | Caleb Smith' },
   ...articles
 ]
 
@@ -75,6 +77,14 @@ for (const route of routes) {
     const payloadData = JSON.stringify(JSON.parse(payload))
     if (route.lastmod) {
       assert.ok(payloadData.includes(JSON.stringify(route.title)), `${route.path} payload must contain its article title`)
+    }
+    else if (route.path.startsWith('/chloe')) {
+      const doc = parser.parseFromString(html, 'text/html')
+      const dates = [...doc.querySelectorAll('main time')].map(time => time.getAttribute('datetime'))
+      const count = route.path === '/chloe' ? 3 : 24
+      assert.deepEqual(dates, Array.from({ length: count }, (_, i) => `2026-12-${String(27 - i).padStart(2, '0')}`))
+      assert.ok(payloadData.includes('2026-12-27'))
+      assert.ok(doc.querySelector(route.path === '/chloe' ? '#demo button' : 'article section h3'))
     }
     else {
       // useBlog stores its list in useState, which Nuxt serializes inline rather

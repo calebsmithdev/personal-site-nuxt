@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "summary": "Teaching Chloe a shortcut",
+  "groups": [
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "Wired up the first connector tools and let Chloe draft a Skill from feedback in chat."
+      ]
+    },
+    {
+      "surface": "Web",
+      "changes": [
+        "Split navigation across two sidebars to keep the conversation in view."
+      ]
+    }
+  ]
+}

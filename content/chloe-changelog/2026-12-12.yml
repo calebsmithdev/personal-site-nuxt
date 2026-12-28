@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "summary": "Choosing what to watch",
+  "groups": [
+    {
+      "surface": "Inbox & Proactivity",
+      "changes": [
+        "Added calendar selection for what Chloe watches and a place to review replies in Today."
+      ]
+    },
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "Added a single check for all the tools on a connection."
+      ]
+    }
+  ]
+}

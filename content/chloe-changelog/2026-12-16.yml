@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "summary": "Picking up after a dropped call",
+  "groups": [
+    {
+      "surface": "Voice",
+      "changes": [
+        "Pieced captions back together when a voice session ends unexpectedly."
+      ]
+    },
+    {
+      "surface": "Web",
+      "changes": [
+        "Changed the Inbox badge so counting waiting items stays fast as history grows."
+      ]
+    }
+  ]
+}

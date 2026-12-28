@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19",
+  "summary": "A glance without unlocking",
+  "groups": [
+    {
+      "surface": "Apple Watch",
+      "changes": [
+        "Let the widget show a brief summary while hiding Inbox details when the watch is locked."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Gave widget updates a budget so a burst of changes doesn’t burn through every refresh."
+      ]
+    }
+  ]
+}

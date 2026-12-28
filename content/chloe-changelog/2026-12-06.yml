@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-06",
+  "summary": "Finding an old conversation",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Brought search to the phone to find conversations by a few remembered words long after forgetting the title."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "summary": "A picture in the conversation",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "Added attachment previews to verify the right file before sending."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Gave the composer a second row to make room for attachments."
+      ]
+    }
+  ]
+}

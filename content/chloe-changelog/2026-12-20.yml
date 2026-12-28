@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "summary": "Keeping the words",
+  "groups": [
+    {
+      "surface": "Voice",
+      "changes": [
+        "Added on-device dictation for chat and a voice note that keeps just the transcript."
+      ]
+    },
+    {
+      "surface": "Knowledge",
+      "changes": [
+        "Added a way to merge two confirmed copies of the same page."
+      ]
+    }
+  ]
+}
