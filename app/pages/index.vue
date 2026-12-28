@@ -27,6 +27,17 @@
       </div>
     </section>
 
+    <section class="site-shell project">
+      <ChloePortrait width="64" height="64" />
+      <div>
+        <p class="section-label">
+          Personal project
+        </p>
+        <h2><NuxtLink to="/chloe">Chloe, my personal AI assistant <span class="project-arrow" aria-hidden="true">→</span></NuxtLink></h2>
+      </div>
+      <NuxtLink class="text-link" to="/chloe/changelog">Read the changelog</NuxtLink>
+    </section>
+
     <section v-if="featuredArticle" class="site-shell featured-section" aria-labelledby="featured-heading">
       <div class="featured-frame">
         <div class="corner corner-top-left" aria-hidden="true" />
@@ -262,6 +273,27 @@ const recentArticles = computed(() => homepageArticles.value.recent)
     padding-top: 4.5rem;
     padding-bottom: 4.5rem;
   }
+}
+
+.project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.project div {
+  flex: 1 1 15rem;
+}
+
+.project h2 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+}
+
+.project-arrow {
+  color: var(--color-accent);
 }
 
 .featured-section {

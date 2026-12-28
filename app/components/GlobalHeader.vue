@@ -17,6 +17,7 @@
               Writing
             </NuxtLink>
           </li>
+          <li><NuxtLink to="/chloe" class="nav-link">Chloe</NuxtLink></li>
         </ul>
       </nav>
     </div>
@@ -101,7 +102,7 @@
   }
 
   .nav-list {
-    gap: 1rem;
+    gap: clamp(0.5rem, 3vw, 1rem);
   }
 
   .nav-link {

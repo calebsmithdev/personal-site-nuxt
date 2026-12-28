@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "summary": "The trip back from a notification",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Made tapping a notification open the conversation that prompted it."
+      ],
+      "decisions": [
+        "Tapping a notification should land right on the awaited reply without searching again."
+      ]
+    }
+  ]
+}

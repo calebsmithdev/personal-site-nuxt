@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-14",
+  "summary": "Pasting a screenshot",
+  "groups": [
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Added direct image pasting in chat and tucked searchable settings behind the portrait."
+      ]
+    }
+  ]
+}

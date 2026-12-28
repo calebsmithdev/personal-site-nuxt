@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "summary": "A place to talk",
+  "groups": [
+    {
+      "surface": "Web",
+      "changes": [
+        "Put the conversation and composer together, and tuned the type size so messages read back cleanly."
+      ]
+    },
+    {
+      "surface": "Connectors & Harness",
+      "changes": [
+        "Gave the local harness a way to sign in and added a place to manage connections."
+      ]
+    }
+  ]
+}

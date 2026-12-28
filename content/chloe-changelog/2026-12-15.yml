@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-15",
+  "summary": "One place for decisions",
+  "groups": [
+    {
+      "surface": "Inbox & Proactivity",
+      "changes": [
+        "Brought questions and suggested actions together in the Inbox."
+      ]
+    },
+    {
+      "surface": "iPhone",
+      "changes": [
+        "Made Inbox the first tab and synced when a decision is already open on the web."
+      ],
+      "decisions": [
+        "A question should only need to be answered once, even with two screens open."
+      ]
+    }
+  ]
+}
